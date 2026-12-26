@@ -5,7 +5,21 @@ A real-time cricket match centre. A server-side simulator bowls a looping demo m
 > **Documentation basis.** Everything below was written from the source code in the two submitted folders. Anything not proven by the code or by recorded evidence is labelled **unverified**. Placeholders look like `<THIS>` or `TBD`.
 
 ## Contents
-1. [Key features](#key-features) · 2. [Tech stack](#tech-stack) · 3. [Folder structure](#folder-structure) · 4. [Prerequisites](#prerequisites) · 5. [Setup (Windows PowerShell)](#setup-windows-powershell) · 6. [Environment variables](#environment-variables) · 7. [Demo accounts](#demo-accounts) · 8. [API contract](#api-contract) · 9. [WebSocket](#websocket) · 10. [Simulator](#simulator) · 11. [Feature status](#feature-status-against-the-brief) · 12. [Tests](#tests) · 13. [AI usage log](#ai-usage-log) · 14. [Deployment](#deployment) · 15. [Known limitations and next steps](#known-limitations-and-next-steps)
+1. [Key features](#key-features) · 
+2. [Tech stack](#tech-stack) · 
+3. [Folder structure](#folder-structure) · 
+4. [Prerequisites](#prerequisites) · 
+5. [Setup (Windows PowerShell)](#setup-windows-powershell) · 
+6. [Environment variables](#environment-variables) · 
+7. [Demo accounts](#demo-accounts) · 
+8. [API contract](#api-contract) · 
+9. [WebSocket](#websocket) · 
+10. [Simulator](#simulator) · 
+11. [Feature status](#feature-status-against-the-brief) · 
+12. [Tests](#tests) · 
+13. [AI usage log](#ai-usage-log) · 
+14. [Deployment](#deployment) · 
+15. [Known limitations and next steps](#known-limitations-and-next-steps)
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for diagrams, data model, flows and the contract comparison.
 
