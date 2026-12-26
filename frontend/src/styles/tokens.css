@@ -1,0 +1,25 @@
+:root {
+  --bg: #07090a;
+  --bg-elev: #0c1011;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f2f5f4;
+  --muted: #8a9692;
+  --faint: #5d6865;
+  --accent: #10d98a;
+  --accent-strong: #0bb873;
+  --accent-soft: rgba(16, 217, 138, 0.12);
+  --accent-glow: rgba(16, 217, 138, 0.35);
+  --danger: #ff5d6c;
+  --warn: #f5b84b;
+  --gold: #f4c95d;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --font: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --nav-h: 64px;
+  --tab-h: 64px;
+}
