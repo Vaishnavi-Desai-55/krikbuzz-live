@@ -1,0 +1,350 @@
+{
+  "info": {
+    "name": "Krikbuzz Live",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "fan",
+      "value": ""
+    },
+    {
+      "key": "admin",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/health",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Signup (FAN)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/auth/signup",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"User\", \"email\": \"user@example.com\", \"password\": \"Password123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('fan', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login fan",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"user@example.com\", \"password\": \"Password123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('fan', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login admin",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"admin@example.com\", \"password\": \"change-me-admin\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('admin', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matches",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/matches",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Match detail",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/matches/demo",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Balls since 0",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/matches/demo/balls?since=0",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Predict (set over above currentOver)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/matches/demo/predictions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{fan}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"innings\": 1, \"over\": 5, \"bucket\": \"6-10\"}"
+        }
+      }
+    },
+    {
+      "name": "Leaderboard",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/matches/demo/leaderboard",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Chat ok",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/matches/demo/chat",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{fan}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"What a great six!\"}"
+        }
+      }
+    },
+    {
+      "name": "Chat abusive (422)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/matches/demo/chat",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{fan}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"you idiot\"}"
+        }
+      }
+    },
+    {
+      "name": "Chat history",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/matches/demo/chat",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ask top scorer",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/matches/demo/ask",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{fan}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"question\": \"Who is the top scorer?\"}"
+        }
+      }
+    },
+    {
+      "name": "Ask unrelated",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/matches/demo/ask",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{fan}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"question\": \"What is the weather?\"}"
+        }
+      }
+    },
+    {
+      "name": "Summaries",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/matches/demo/summaries",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Simulate (admin, 200)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/matches/demo/simulate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Simulate (fan, 403)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/matches/demo/simulate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{fan}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Chat without token (401)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/matches/demo/chat",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"hi\"}"
+        }
+      }
+    }
+  ]
+}
