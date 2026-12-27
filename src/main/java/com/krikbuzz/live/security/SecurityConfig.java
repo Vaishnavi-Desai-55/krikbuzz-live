@@ -59,7 +59,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    CorsConfigurationSource cors(@Value("${app.cors.origins}") String origins) {
+    CorsConfigurationSource corsConfigurationSource(@Value("${app.cors.origins}") String origins) {
         var config = new CorsConfiguration();
         config.setAllowedOrigins(List.of(origins.split(",")));
         config.setAllowedMethods(List.of("GET", "POST", "OPTIONS"));
